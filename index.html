@@ -1,0 +1,112 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>question</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #fce4ec;
+    font-family: Arial, sans-serif;
+    color: #d45b85;
+}
+
+.popup {
+    background: white;
+    padding: 40px 30px;
+    width: 320px;
+    border-radius: 18px;
+    text-align: center;
+    box-shadow: 0 10px 35px #d98ba533;
+}
+
+h2 {
+    margin: 0 0 28px;
+    font-size: 24px;
+}
+
+.buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+button {
+    border: none;
+    padding: 12px 28px;
+    border-radius: 10px;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.15s;
+}
+
+#yes {
+    background: #f48fb1;
+    color: white;
+}
+
+#yes:hover {
+    background: #ec729c;
+}
+
+#no {
+    background: #fce4ec;
+    color: #d45b85;
+    position: relative;
+}
+</style>
+</head>
+
+<body>
+
+<div class="popup">
+    <h2 id="question">do you like me?</h2>
+
+    <div class="buttons">
+        <button id="yes">Yes</button>
+        <button id="no">No</button>
+    </div>
+</div>
+
+<script>
+const no = document.getElementById("no");
+const yes = document.getElementById("yes");
+const question = document.getElementById("question");
+
+function moveNo() {
+    no.style.position = "fixed";
+
+    const padding = 20;
+    const maxX = window.innerWidth - no.offsetWidth - padding;
+    const maxY = window.innerHeight - no.offsetHeight - padding;
+
+    no.style.left = Math.max(padding, Math.random() * maxX) + "px";
+    no.style.top = Math.max(padding, Math.random() * maxY) + "px";
+}
+
+no.addEventListener("mouseenter", moveNo);
+
+no.addEventListener("touchstart", (e) => {
+    e.preventDefault();
+    moveNo();
+});
+
+yes.addEventListener("click", () => {
+    question.textContent = "I knew it! ♡";
+    document.querySelector(".buttons").remove();
+});
+</script>
+
+</body>
+</html>
